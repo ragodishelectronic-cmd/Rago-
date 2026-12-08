@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ቱሉ ጉራቻ መካነ ብርሃን ቅድስት አርሴማ ሰንበት ትምህርት ቤት</title>
+<style>
+  :root {
+    --blue-dark: #0f3d7c;
+    --blue-mid: #1d63b8;
+    --gold: #f5b700;
+    --bg: #eef3f9;
+    --card: #ffffff;
+    --text: #142238;
+    --muted: #5b6b82;
+    --ok: #2e7d32;
+    --warn: #ef6c00;
+    --err: #c62828;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans Ethiopic", "Abyssinica SIL", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 80px;
+  }
+  .hero {
+    background: linear-gradient(180deg, #1b75d0 0%, #0d3b75 100%);
+    color: #fff;
+    padding: 12px 14px 16px;
+    border-bottom: 4px solid var(--gold);
+  }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .badge-img {
+    width: 66px; height: 74px; border-radius: 12px;
+    background: rgba(255,255,255,0.16); border: 2px solid rgba(255,215,90,0.85);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; text-align: center; flex-shrink: 0;
+  }
+  .hero-title-box {
+    flex: 1; text-align: center; background: rgba(8, 29, 58, 0.45);
+    border: 1.5px solid rgba(255, 217, 102, 0.7); border-radius: 14px; padding: 8px 10px;
+  }
+  .hero-title { margin: 0; font-size: 15px; line-height: 1.38; font-weight: 800; color: #fff; }
+  .user-bar {
+    margin-top: 8px; background: rgba(0,0,0,0.22); border-radius: 10px;
+    padding: 6px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; gap: 8px;
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 12px; }
+  .card {
+    background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(15, 61, 124, 0.08);
+  }
+  .section-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e3ebf5;
+  }
+  .section-head h2 { margin: 0; font-size: 16px; color: var(--blue-dark); }
+  .btn-back {
+    background: #e6eef8; color: var(--blue-dark); border: none; border-radius: 8px;
+    padding: 6px 11px; font-weight: 700; font-size: 12px; cursor: pointer; font-family: inherit;
+  }
+  label { display: block; font-size: 12.5px; font-weight: 700; margin: 8px 0 4px; color: #24364d; }
+  input, select, textarea {
+    width: 100%; padding: 9px 11px; border: 1.5px solid #cbd7e6; border-radius: 9px;
+    font-size: 14px; font-family: inherit; background: #fafcff;
+  }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .tile {
+    border: none; border-radius: 14px; padding: 12px 10px; color: #fff; text-align: center;
+    cursor: pointer; min-height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: inherit; font-weight: 800; font-size: 13px; box-shadow: 0 4px 10px rgba(0,0,0,0.14);
+  }
+  .c1 { background: linear-gradient(135deg, #2196f3, #0d47a1); }
+  .c2 { background: linear-gradient(135deg, #26a69a, #00695c); }
+  .c3 { background: linear-gradient(135deg, #5c6bc0, #283593); }
+  .c4 { background: linear-gradient(135deg, #ffa726, #ef6c00); }
+  .c5 { background: linear-gradient(135deg, #66bb6a, #2e7d32); }
+  .c6 { background: linear-gradient(135deg, #ef5350, #b71c1c); }
+  .c7 { background: linear-gradient(135deg, #00897b, #1b5e20); }
+  .c8 { background: linear-gradient(135deg, #8e24aa, #4a148c); }
+
+  .btn-primary {
+    width: 100%; margin-top: 12px; background: linear-gradient(135deg, #1976d2, #0d47a1);
+    color: #fff; border: none; border-radius: 10px; padding: 11px; font-size: 14px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .btn-approve { background: var(--ok); color: #fff; border: none; border-radius: 7px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-danger { background: var(--err); color: #fff; border: none; border-radius: 7px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-print { background: #0f3d7c; color: #ffd54f; border: 1.5px solid var(--gold); border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit; }
+
+  .item-card { border: 1px solid #e3ebf5; border-radius: 10px; padding: 10px; margin-top: 8px; background: #fcfdff; }
+  .seq-pill {
+    display: inline-block; background: #e3f0ff; color: var(--blue-dark);
+    border: 1px solid #90caf9; border-radius: 8px; padding: 1px 7px; font-size: 11px; font-weight: 800; margin-right: 4px;
+  }
+  .badge-pending { display: inline-block; background: #fff3e0; color: var(--warn); border: 1px solid #ffcc80; border-radius: 12px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+  .badge-approved { display: inline-block; background: #e8f5e9; color: var(--ok); border: 1px solid #a5d6a7; border-radius: 12px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .stat-box { background: #f1f6fc; border-left: 4px solid var(--blue-mid); border-radius: 8px; padding: 10px; }
+  .stat-box .num { font-size: 18px; font-weight: 800; color: var(--blue-dark); }
+  .stat-box .lbl { font-size: 12px; color: var(--muted); }
+
+  .photo-preview {
+    width: 66px; height: 72px; border-radius: 10px; border: 1.5px solid #cbd7e6;
+    background: #f1f6fc; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; flex-shrink: 0; font-size: 26px;
+  }
+  .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+  .mezmur-below-photo {
+    margin-top: 8px; max-width: 100%; max-height: 220px; border-radius: 10px;
+    border: 1.5px solid #d5e2f2; object-fit: contain; display: block;
+  }
+
+  .id-card {
+    border: 2.5px solid var(--blue-dark); border-radius: 14px; padding: 12px;
+    background: linear-gradient(180deg, #f2f7ff 0%, #ffffff 42%); margin-top: 10px;
+  }
+  .id-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-bottom: 2px solid var(--gold); padding-bottom: 8px; margin-bottom: 10px;
+  }
+  .id-emblem {
+    width: 44px; height: 44px; border-radius: 10px; background: var(--blue-dark); color: #ffd54f;
+    display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; flex-shrink: 0;
+  }
+  .id-school { text-align: center; flex: 1; font-size: 12.5px; font-weight: 800; color: var(--blue-dark); line-height: 1.3; }
+  .id-body { display: flex; gap: 12px; align-items: center; }
+  .id-avatar {
+    width: 78px; height: 88px; border-radius: 10px; border: 2px solid var(--blue-mid);
+    background: #e6eef8; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; flex-shrink: 0; font-size: 30px;
+  }
+  .id-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .id-details { font-size: 13px; line-height: 1.55; flex: 1; }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #10243e; color: #fff; padding: 9px 16px; border-radius: 20px;
+    font-size: 13px; font-weight: 700; display: none; z-index: 100; max-width: 92%; text-align: center;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .hero, .user-bar, .section-head, .btn-back, .btn-print, .btn-danger, .btn-approve, .no-print, .toast { display: none !important; }
+    .container { max-width: 100%; padding: 0; }
+    .card { box-shadow: none; border: none; padding: 0; margin: 0; }
+    .id-card { page-break-inside: avoid; break-inside: avoid; margin-bottom: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-top">
+    <div class="badge-img"><div>✝️</div><div>ቅድስት አርሴማ</div></div>
+    <div class="hero-title-box">
+      <div style="color:#ffd54f;font-size:20px;line-height:1;">✝</div>
+      <h1 class="hero-title">ቱሉ ጉራቻ መካነ ብርሃን<br>ቅድስት አርሴማ<br>ሰንበት ትምህርት ቤት</h1>
+    </div>
+    <div class="badge-img"><div>⛪</div><div>መካነ ብርሃን</div></div>
+  </div>
+  <div class="user-bar" id="userBar" style="display:none;">
+    <span id="userInfoText"></span>
+    <button type="button" class="btn-back" onclick="logoutUser()">ውጣ</button>
+  </div>
+</header>
+
+<main class="container" id="appRoot"></main>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyComUkgM-rHc1ZJIuaaG3mdqsOmSXfi-eQ",
+    authDomain: "arsema-685f6.firebaseapp.com",
+    databaseURL: "https://arsema-685f6-default-rtdb.firebaseio.com",
+    projectId: "arsema-685f6",
+    storageBucket: "arsema-685f6.firebasestorage.app",
+    messagingSenderId: "316381472924",
+    appId: "1:316381472924:web:d570dccaab3e96306f6559",
+    measurementId: "G-6YY27RZPWD"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const rtdb = getDatabase(app);
+  const dbRef = ref(rtdb, "tulu_guracha_arssema/state");
+
+  const STORAGE_KEY = 'tulu_guracha_rtdb_cache_v1';
+
+  const defaultState = {
+    lastMemberSeq: 0,
+    users: [
+      { phone: '0911000001', password: '123', name: 'አስተዳዳሪ (አጽዳቂ)', role: 'approver' },
+      { phone: '0911000002', password: '123', name: 'አድሚን', role: 'admin' },
+      { phone: '0911000003', password: '123', name: 'ጸሐፊ', role: 'secretary' },
+      { phone: '0911000004', password: '123', name: 'የአትንዳንስ ኃላፊ', role: 'attendance_lead' },
+      { phone: '0911000005', password: '123', name: 'አባል', role: 'member' }
+    ],
+    folders: {
+      mezmur: [],
+      lesson: [],
+      sermon: [],
+      attendance: [],
+      finance: []
+    },
+    members: [],
+    comments: [],
+    staffLog: []
+  };
+
+  function normalizeState(p) {
+    const src = (p && typeof p === 'object') ? p : {};
+    const f = (src.folders && typeof src.folders === 'object') ? src.folders : {};
+    return {
+      lastMemberSeq: Number(src.lastMemberSeq) || 0,
+      users: Array.isArray(src.users) && src.users.length ? src.users : JSON.parse(JSON.stringify(defaultState.users)),
+      folders: {
+        mezmur: Array.isArray(f.mezmur) ? f.mezmur : [],
+        lesson: Array.isArray(f.lesson) ? f.lesson : [],
+        sermon: Array.isArray(f.sermon) ? f.sermon : [],
+        attendance: Array.isArray(f.attendance) ? f.attendance : [],
+        finance: Array.isArray(f.finance) ? f.finance : []
+      },
+      members: Array.isArray(src.members) ? src.members : [],
+      comments: Array.isArray(src.comments) ? src.comments : [],
+      staffLog: Array.isArray(src.staffLog) ? src.staffLog : []
+    };
+  }
+
+  function loadLocalCache() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(defaultState));
+      return normalizeState(JSON.parse(raw));
+    } catch (e) {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+  }
+
+  let state = loadLocalCache();
+  let currentUser = null;
+  let view = 'home';
+  let tempMemberPhoto = '';
+  let tempMezmurBelowPhoto = '';
+  let mezmurSearch = '';
+  let idSearch = '';
+  let memberSearch = '';
+
+  async function saveState(st) {
+    const clean = normalizeState(st);
+    state = clean;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(clean)); } catch (e) {}
+    try {
+      await set(dbRef, clean);
+    } catch (e) {
+      toast('የ Realtime Database Rules ክፍት መሆኑን ያረጋግጡ');
+    }
+  }
+
+  onValue(dbRef, (snap) => {
+    if (snap.exists()) {
+      state = normalizeState(snap.val());
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (currentUser) {
+        const refreshed = state.users.find(u => u.phone === currentUser.phone);
+        if (refreshed) currentUser = refreshed;
+      }
+      render();
+    }
+  });
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => { el.style.display = 'none'; }, 2600);
+  }
+
+  function roleLabel(role) {
+    if (role === 'approver') return 'አስተዳዳሪ';
+    if (role === 'admin') return 'አድሚን';
+    if (role === 'secretary') return 'ጸሐፊ';
+    if (role === 'attendance_lead') return 'የአትንዳንስ ኃላፊ';
+    return 'አባል';
+  }
+
+  function readCompressedImage(file, maxDim, quality, done) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        let w = img.width || maxDim;
+        let h = img.height || maxDim;
+        if (w > h) {
+          if (w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+        } else {
+          if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        try {
+          done(c.toDataURL('image/jpeg', quality));
+        } catch (e) {
+          done(ev.target.result);
+        }
+      };
+      img.onerror = function() { done(ev.target.result); };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  window.onMemberPhotoChange = function(input) {
+    if (!input || !input.files || !input.files[0]) return;
+    readCompressedImage(input.files[0], 150, 0.55, function(dataUrl) {
+      tempMemberPhoto = dataUrl;
+      const box = document.getElementById('memberPhotoBox');
+      if (box) box.innerHTML = `<img src="${dataUrl}" alt="ፎቶ">`;
+      toast('የአባሉ ፎቶ ተመርጧል');
+    });
+  };
+
+  window.onMezmurBelowPhotoChange = function(input) {
+    if (!input || !input.files || !input.files[0]) return;
+    readCompressedImage(input.files[0], 220, 0.58, function(dataUrl) {
+      tempMezmurBelowPhoto = dataUrl;
+      const box = document.getElementById('mezmurBelowPreview');
+      if (box) box.innerHTML = `<img src="${dataUrl}" class="mezmur-below-photo" alt="የመዝሙር ፎቶ">`;
+      toast('ከመዝሙሩ በታች የሚቀመጥ ፎቶ ተመርጧል');
+    });
+  };
+
+  window.loginUser = function(e) {
+    e.preventDefault();
+    const phone = (document.getElementById('loginPhone').value || '').trim();
+    const pass = (document.getElementById('loginPass').value || '').trim();
+    const found = state.users.find(u => u.phone === phone && u.password === pass);
+    if (!found) {
+      toast('የተሳሳተ ስልክ ቁጥር ወይም ፓስወርድ ነው');
+      return;
+    }
+    currentUser = found;
+    view = 'home';
+    document.getElementById('userBar').style.display = 'flex';
+    document.getElementById('userInfoText').textContent = `${found.name} (${roleLabel(found.role)}) — ${found.phone}`;
+    toast(`እንኳን ደህና መጡ — ${found.name}`);
+    render();
+  };
+
+  window.logoutUser = function() {
+    currentUser = null;
+    view = 'home';
+    tempMemberPhoto = '';
+    tempMezmurBelowPhoto = '';
+    document.getElementById('userBar').style.display = 'none';
+    render();
+  };
+
+  window.setView = function(v) {
+    view = v;
+    tempMemberPhoto = '';
+    tempMezmurBelowPhoto = '';
+    render();
+  };
+
+  window.updateMezmurSearch = function(v) { mezmurSearch = v; render(); };
+  window.updateIdSearch = function(v) { idSearch = v; render(); };
+  window.updateMemberSearch = function(v) { memberSearch = v; render(); };
+
+  function renderIdCardHtml(m, showPrintBtn) {
+    const seq = m.seqNo || '';
+    const code = 'TG-' + String(seq).padStart(4, '0');
+    return `
+      <div class="id-card" id="idcard-${m.id}">
+        <div class="id-banner">
+          <div class="id-emblem">✝</div>
+          <div class="id-school">
+            ቱሉ ጉራቻ መካነ ብርሃን ቅድስት አርሴማ ሰንበት ትምህርት ቤት
+            <div style="font-size:11px;color:#5b6b82;">የአባል / የተማሪ መታወቂያ ካርድ</div>
+          </div>
+          <div class="id-emblem">⛪</div>
+        </div>
+        <div class="id-body">
+          <div class="id-avatar">${m.photo ? `<img src="${m.photo}" alt="ፎቶ">` : '👤'}</div>
+          <div class="id-details">
+            <div><b>ተራ ቁጥር፡</b> #${seq}</div>
+            <div><b>ስም፡</b> ${m.fullName}</div>
+            <div><b>ክፍል፡</b> ${m.className}</div>
+            <div><b>ስልክ፡</b> ${m.phone || '-'}</div>
+            <div><b>መታወቂያ ቁጥር፡</b> ${code}</div>
+          </div>
+        </div>
+        ${showPrintBtn ? `
+          <div class="no-print" style="margin-top:10px;display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" class="btn-print" onclick="printSingleId(${m.id})">🖨️ ፕሪንት አድርግ</button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  window.printSingleId = function(id) {
+    const el = document.getElementById('idcard-' + id);
+    if (!el) return;
+    const w = window.open('', '_blank', 'width=480,height=640');
+    if (!w) { window.print(); return; }
+    w.document.write(`
+      <!DOCTYPE html>
+      <html lang="am">
+      <head>
+        <meta charset="UTF-8">
+        <title>መታወቂያ ካርድ — ፕሪንት</title>
+        <style>
+          body { font-family: "Noto Sans Ethiopic", Arial, sans-serif; padding: 20px; background: #fff; }
+          .id-card { border: 2.5px solid #0f3d7c; border-radius: 14px; padding: 14px; max-width: 380px; margin: 0 auto; }
+          .id-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 2px solid #f5b700; padding-bottom: 8px; margin-bottom: 10px; }
+          .id-emblem { width: 42px; height: 42px; border-radius: 10px; background: #0f3d7c; color: #ffd54f; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
+          .id-school { text-align: center; flex: 1; font-size: 12.5px; font-weight: 800; color: #0f3d7c; line-height: 1.3; }
+          .id-body { display: flex; gap: 12px; align-items: center; }
+          .id-avatar { width: 78px; height: 88px; border-radius: 10px; border: 2px solid #1d63b8; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 30px; flex-shrink: 0; }
+          .id-avatar img { width: 100%; height: 100%; object-fit: cover; }
+          .id-details { font-size: 13px; line-height: 1.55; }
+        </style>
+      </head>
+      <body>
+        ${el.outerHTML.replace(/<div class="no-print"[\s\S]*?<\/div>\s*<\/div>$/, '</div>')}
+        <script>window.onload = function() { window.print(); };<\/script>
+      </body>
+      </html>
+    `);
+    w.document.close();
+  };
+
+  function render() {
+    const root = document.getElementById('appRoot');
+    if (!currentUser) {
+      root.innerHTML = `
+        <div class="card">
+          <h2>🔐 መግቢያ (በስልክ ቁጥር እና ፓስወርድ)</h2>
+          <p style="font-size:13px;color:#5b6b82;">የተመዘገቡ ተጠቃሚዎች ብቻ በስልክ ቁጥር እና በፓስወርድ ይገባሉ።</p>
+          <form onsubmit="loginUser(event)">
+            <label>ስልክ ቁጥር *</label>
+            <input type="tel" id="loginPhone" required placeholder="09...">
+            <label>ፓስወርድ *</label>
+            <input type="password" id="loginPass" required placeholder="ፓስወርድ">
+            <button type="submit" class="btn-primary">ግባ</button>
+          </form>
+          <div style="margin-top:12px;font-size:12px;color:#5b6b82;background:#f4f8fd;padding:8px;border-radius:8px;">
+            <b>የሙከራ መለያዎች (ፓስወርድ፡ <code>123</code>)፡</b><br>
+            አስተዳዳሪ፡ <code>0911000001</code> | አድሚን፡ <code>0911000002</code><br>
+            ጸሐፊ፡ <code>0911000003</code> | የአትንዳንስ ኃላፊ፡ <code>0911000004</code><br>
+            አባል፡ <code>0911000005</code>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const r = currentUser.role;
+    const isApprover = r === 'approver';
+    const isAdmin = r === 'admin';
+    const isSecretary = r === 'secretary';
+    const isLead = r === 'attendance_lead';
+    const isMember = r === 'member';
+
+    if (view === 'home') {
+      if (isMember) {
+        root.innerHTML = `
+          <div class="card">
+            <div class="section-head"><h2>የአባል ገጽ</h2><span style="font-size:12px;color:#5b6b82;">${currentUser.name}</span></div>
+            <div class="grid-tiles">
+              <button type="button" class="tile c1" onclick="setView('member_lessons')">📖 ትምህርት</button>
+              <button type="button" class="tile c2" onclick="setView('member_mezmurs')">🎵 መዝሙር</button>
+              <button type="button" class="tile c3" onclick="setView('member_sermons')">🎙️ ስብከት</button>
+              <button type="button" class="tile c4" onclick="setView('member_comment')">💬 ኮሜንት ማቅረብ</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      root.innerHTML = `
+        <div class="card">
+          <div class="section-head"><h2>ዋና ገጽ</h2><span style="font-size:12px;color:#5b6b82;">${roleLabel(r)}</span></div>
+          <div class="grid-tiles">
+            ${isApprover ? `<button type="button" class="tile c5" onclick="setView('approver_pending')">✅ ገና የሚጸድቁት</button>` : ''}
+            ${isApprover ? `<button type="button" class="tile c8" onclick="setView('approver_comments')">💬 የአባላት ኮሜንት</button>` : ''}
+            ${(isApprover || isAdmin || isLead) ? `<button type="button" class="tile c1" onclick="setView('members_directory')">👥 የተመዘገቡ አባላት (ሰርች)</button>` : ''}
+            ${(isApprover || isAdmin || isSecretary) ? `<button type="button" class="tile c7" onclick="setView('id_folder')">🪪 የመታወቂያ ፎልደር (ፕሪንት)</button>` : ''}
+            ${(isApprover || isAdmin || isSecretary) ? `<button type="button" class="tile c2" onclick="setView('folder_mezmur')">📁 መዝሙር ክፍል ፎልደር</button>` : ''}
+            ${(isApprover || isAdmin || isSecretary) ? `<button type="button" class="tile c3" onclick="setView('folder_lesson')">📁 ትምህርት ክፍል ፎልደር</button>` : ''}
+            ${(isApprover || isAdmin || isSecretary) ? `<button type="button" class="tile c8" onclick="setView('folder_sermon')">📁 ስብከት ክፍል ፎልደር</button>` : ''}
+            ${(isApprover || isAdmin || isSecretary || isLead) ? `<button type="button" class="tile c4" onclick="setView('folder_attendance')">📁 አትንዳንስ ክፍል ፎልደር</button>` : ''}
+            ${(isApprover || isAdmin || isSecretary) ? `<button type="button" class="tile c6" onclick="setView('folder_finance')">📁 ሒሳብ ክፍል ፎልደር</button>` : ''}
+            ${(isApprover || isAdmin || isSecretary) ? `<button type="button" class="tile c1" onclick="setView('folder_report')">📁 ሪፖርት ክፍል ፎልደር</button>` : ''}
+            ${(isApprover || isAdmin || isSecretary) ? `<button type="button" class="tile c5" onclick="setView('register_person')">➕ አባል (በቅደም ተከተል) መመዝገብ</button>` : ''}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (view === 'member_lessons') {
+      const items = state.folders.lesson.filter(x => x.status === 'approved');
+      root.innerHTML = `<div class="card"><div class="section-head"><h2>📖 ትምህርት</h2><button class="btn-back" onclick="setView('home')">⬅ ዋና ገጽ</button></div>${items.map(x => `<div class="item-card"><b>${x.title}</b><div style="margin-top:4px;white-space:pre-line;">${x.content || ''}</div></div>`).join('') || '<p style="font-size:13px;color:#667;">የለቀቀ ትምህርት የለም።</p>'}</div>`;
+      return;
+    }
+    if (view === 'member_mezmurs') {
+      const items = state.folders.mezmur.filter(x => x.status === 'approved');
+      root.innerHTML = `
+        <div class="card">
+          <div class="section-head"><h2>🎵 መዝሙር</h2><button class="btn-back" onclick="setView('home')">⬅ ዋና ገጽ</button></div>
+          <input type="text" placeholder="በመዝሙር ስም ፈልግ..." value="${mezmurSearch}" oninput="updateMezmurSearch(this.value)">
+          ${items.filter(x => !mezmurSearch.trim() || (x.title || '').toLowerCase().includes(mezmurSearch.trim().toLowerCase())).map(x => `
+            <div class="item-card">
+              <b>${x.title}</b>
+              <div style="margin-top:4px;white-space:pre-line;">${x.lyrics || ''}</div>
+              ${x.belowPhoto ? `<img src="${x.belowPhoto}" class="mezmur-below-photo" alt="የመዝሙር ፎቶ">` : ''}
+            </div>
+          `).join('') || '<p style="font-size:13px;color:#667;">የለቀቀ መዝሙር የለም።</p>'}
+        </div>
+      `;
+      return;
+    }
+    if (view === 'member_sermons') {
+      const items = state.folders.sermon.filter(x => x.status === 'approved');
+      root.innerHTML = `<div class="card"><div class="section-head"><h2>🎙️ ስብከት</h2><button class="btn-back" onclick="setView('home')">⬅ ዋና ገጽ</button></div>${items.map(x => `<div class="item-card"><b>${x.title}</b><div style="margin-top:4px;white-space:pre-line;">${x.content || ''}</div></div>`).join('') || '<p style="font-size:13px;color:#667;">የለቀቀ ስብከት የለም።</p>'}</div>`;
+      return;
+    }
+    if (view === 'member_comment') {
+      root.innerHTML = `
+        <div class="card">
+          <div class="section-head"><h2>💬 ኮሜንት ማቅረብ</h2><button class="btn-back" onclick="setView('home')">⬅ ዋና ገጽ</button></div>
+          <form onsubmit="sendMemberComment(event)">
+            <label>የኮሜንት መልእክት *</label>
+            <textarea id="cText" rows="4" required placeholder="ሀሳብዎን ወይም ኮሜንትዎን ይጻፉ..."></textarea>
+            <button type="submit" class="btn-primary">ወደ አስተዳዳሪ ላክ</button>
+          </form>
+        </div>
+      `;
+      return;
+    }
+
+    if (view === 'approver_comments') {
+      if (!isApprover) { setView('home'); return; }
+      root.innerHTML = `
+        <div class="card">
+          <div class="section-head"><h2>💬 የአባላት ኮሜንቶች (ለአስተዳዳሪ ብቻ)</h2><button class="btn-back" onclick="setView('home')">⬅ ዋና ገጽ</button></div>
+          ${state.comments.map(c => `<div class="item-card"><b>${c.fromName}</b> (${c.fromPhone}) — <small>${c.date}</small><div style="margin-top:5px;">${c.text}</div></div>`).join('') || '<p style="font-size:13px;color:#667;">ኮሜንት የለም።</p>'}
+        </div>
+      `;
+      return;
+    }
+
+    if (view === 'approver_pending') {
+      if (!isApprover) { setView('home'); return; }
+      const pMembers = state.members.filter(m => m.status === 'pending');
+      const pMezmur = state.folders.mezmur.filter(x => x.status === 'pending');
+      const pLesson = state.folders.lesson.filter(x => x.status === 'pending');
+      const pSermon = state.folders.sermon.filter(x => x.status === 'pending');
+      const pAtt = state.folders.attendance.filter(x => x.statusApproval === 'pending');
+
+      root.innerHTML = `
+        <div class="card">
+          <div class="section-head"><h2>✅ ገና የሚጸድቁት (ለአስተዳዳሪ ብቻ)</h2><button class="btn-back" onclick="setView('home')">⬅ ዋና ገጽ</button></div>
+          <h3>የሚጠበቁ አባላት (${pMembers.length})</h3>
+          ${pMembers.map(m => `
+            <div class="item-card" style="display:flex;gap:10px;align-items:center;">
+              <div class="photo-preview">${m.photo ? `<img src="${m.photo}" alt="ፎቶ">` : '👤'}</div>
+              <div style="flex:1;"><span class="seq-pill">#${m.seqNo || ''}</span><b>${m.fullName}</b> (${m.className}) — ${m.phone}<div style="margin-top:6px;"><button class="btn-approve" onclick="approveMember(${m.id})">አጽድቅ</button></div></div>
+            </div>
+          `).join('') || '<p style="font-size:12px;color:#667;">የለም።</p>'}
+
+          <h3 style="margin-top:12px;">የሚጠበቁ መዝሙሮች (${pMezmur.length})</h3>
+          ${pMezmur.map(x => `<div class="item-card"><b>${x.title}</b> ${x.belowPhoto ? `<img src="${x.belowPhoto}" class="mezmur-below-photo" alt="ፎቶ">` : ''}<div style="margin-top:6px;"><button class="btn-approve" onclick="approveFolderItem('mezmur', ${x.id}, 'status')">አጽድቅ</button></div></div>`).join('') || '<p style="font-size:12px;color:#667;">የለም።</p>'}
+
+          <h3 style="margin-top:12px;">የሚጠበቁ ትምህርቶች (${pLesson.length})</h3>
+          ${pLesson.map(x => `<div class="item-card"><b>${x.title}</b> <div style="margin-top:6px;"><button class="btn-approve" onclick="approveFolderItem('lesson', ${x.id}, 'status')">አጽድቅ</button></div></div>`).join('') || '<p style="font-size:12px;color:#667;">የለም።</p>'}
+
+          <h3 style="margin-top:12px;">የሚጠበቁ ስብከቶች (${pSermon.length})</h3>
+          ${pSermon.map(x => `<div class="item-card"><b>${x.title}</b> <div style="margin-top:6px;"><button class="btn-approve" onclick="approveFolderItem('sermon', ${x.id}, 'status')">አጽድቅ</button></div></div>`).join('') || '<p style="font-size:12px;color:#667;">የለም።</p>'}
+
+          <h3 style="margin-top:12px;">የሚጠበቁ አትንዳንሶች (${pAtt.length})</h3>
+          ${pAtt.map(x => `<div class="item-card"><b>${x.studentName}</b> — ${x.status} (${x.date}) <div style="margin-top:6px;"><button class="btn-approve" onclick="approveFolderItem('attendance', ${x.id}, 'statusApproval')">አጽድቅ</button></div></div>`).join('') || '<p style="font-size:12px;color:#667;">የለም።</p>'}
+
+          <h3 style="margin-top:12px;">የአድሚንና ጸሐፊ ምዝገባ መረብ</h3>
+          ${state.staffLog.map(s => `<div class="item-card"><b>${s.targetName}</b> (${roleLabel(s.targetRole)}) — ${s.action} <small>በ፡ ${roleLabel(s.byRole)} (${s.date})</small></div>`).join('') || '<p style="font-size:12px;color:#667;">መዝገብ የለም።</p>'}
+        </div>
+      `;
+      return;
+    }
+
+    if (view === 'members_directory') {
+      const canRemove = isAdmin || isSecretary || isApprover;
+      const baseList = isApprover ? state.members : state.members.filter(m => m.status === 'approved');
+      const q = memberSearch.trim().toLowerCase();
+      const list = baseList.filter(m =>
+        !q ||
+        (m.fullName || '').toLowerCase().includes(q) ||
+        (m.phone || '').toLowerCase().includes(q) ||
+        String(m.seqNo || '').includes(q)
+      );
+
+      root.innerHTML = `
+        <div class="card">
+          <div class="section-head"><h2>👥 የተመዘገቡ አባላት (${baseList.length})</h2><button class="btn-back" onclick="setView('home')">⬅ ዋና ገጽ</button></div>
+          <input type="text" placeholder="🔍 በአባሉ ስም፣ በስልክ ወይም በተራ ቁጥር ቶሎ ፈልግ..." value="${memberSearch}" oninput="updateMemberSearch(this.value)">
+          ${list.map(m => `
+            <div class="item-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div style="display:flex;gap:10px;align-items:center;">
+                <div class="photo-preview">${m.photo ? `<img src="${m.photo}" alt="ፎቶ">` : '👤'}</div>
+                <div>
+                  <span class="seq-pill">#${m.seqNo || ''}</span><b>${m.fullName}</b> — ${m.className} | ስልክ፡ ${m.phone}
+                  <span class="${m.status === 'approved' ? 'badge-approved' : 'badge-pending'}">${m.status === 'approved' ? 'ጸድቋል' : 'በመጠባበቅ ላይ'}</span>
+                </div>
+              </div>
+              ${canRemove ? `<button class="btn-danger" onclick="removeMember(${m.id})">አስወግድ</button>` : ''}
+            </div>
+          `).join('') || '<p style="font-size:13px;color:#667;margin-top:8px;">የተፈለገው አባል አልተገኘም።</p>'}
+        </div>
+      `;
+      return;
+    }
+
+    if (view === 'id_folder') {
+      const approvedMembers = state.members.filter(m => m.status === 'approved');
+      const q = idSearch.trim().toLowerCase();
+      const matched = approvedMembers.filter(m =>
+        !q ||
+        (m.fullName || '').toLowerCase().includes(q) ||
+        (m.phone || '').toLowerCase().includes(q) ||
+        String(m.seqNo || '').includes(q)
+      );
+      root.innerHTML = `
+        <div class="card">
+          <div class="section-head">
+            <h2>🪪 የመታወቂያ ፎልደር</h2>
+            <div style="display:flex;gap:6px;">
+              ${matched.length ? `<button type="button" class="btn-print" onclick="window.print()">🖨️ ሁሉንም ፕሪንት</button>` : ''}
+              <button class="btn-back" onclick="setView('home')">⬅ ዋና ገጽ</button>
+            </div>
+          </div>
+          <input type="text" class="no-print" placeholder="🔍 በአባል ስም ወይም በቁጥር መታወቂያ ፈልግ..." value="${idSearch}" oninput="updateIdSearch(this.value)">
+          ${matched.map(m => renderIdCardHtml(m, true)).join('') || '<p style="font-size:13px;color:#667;margin-top:10px;">የጸደቀ መታወቂያ አልተገኘም።</p>'}
+        </div>
+      `;
+      return;
+    }
+
+    if (view === 'folder_mezmur') {
+      const q = mezmurSearch.trim().toLowerCase();
+      const items = state.folders.mezmur.filter(x => !q || (x.title || '').toLowerCase().includes(q));
+      root.innerHTML = `
+        <div class="card">
+          <div class="section-head"><h2>📁 መዝሙር ክፍል ፎልደር</h2><button class="btn-back" onclick="setView('home')">⬅ ዋና ገጽ</button></div>
+          <form onsubmit="addMezmurEntry(event)">
+            <label>የመዝሙር ርዕስ *</label>
+            <input type="text" id="mTitleInput" required placeholder="የመዝሙሩን ስም ያስገቡ">
+
+            <label>መዝሙር / ግጥም የሚጻፍበት ቦታ *</label>
+            <textarea id="mLyricsInput" rows="4" required placeholder="የመዝሙሩን ግጥም እዚህ ይጻፉ..."></textarea>
+
+            <label>ከመዝሙሩ በታች የሚቀመጥ ፎቶ (አማራጭ)</label>
+            <input type="file" accept="image/*" onchange="onMezmurBelowPhotoChange(this)">
+            <div id="mezmurBelowPreview">${tempMezmurBelowPhoto ? `<img src="${tempMezmurBelowPhoto}" class="mezmur-below-photo" alt="ፎቶ">` : ''}</div>
+
+            <button type="submit" class="btn-primary">በመዝሙር ፎልደር መዝግብ</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>የተመዘገቡ መዝሙሮች (${items.length})</h3>
+          <input type="text" placeholder="🔍 በመዝሙር ስም ሰርች ያድርጉ..." value="${mezmurSearch}" oninput="updateMezmurSearch(this.value)">
+          ${items.map(x => `
+            <div class="item-card">
+              <b>🎵 ${x.title}</b> <span class="${x.status === 'approved' ? 'badge-approved' : 'badge-pending'}">${x.status === 'approved' ? 'ጸድቋል' : 'በመጠባበቅ ላይ'}</span>
+              <div style="margin-top:6px;white-space:pre-line;">${x.lyrics || ''}</div>
+              ${x.belowPhoto ? `<img src="${x.belowPhoto}" class="mezmur-below-photo" alt="የመዝሙር ፎቶ">` : ''}
+            </div>
+          `).join('') || '<p style="font-size:13px;color:#667;">መዝሙር አልተገኘም።</p>'}
+        </div>
+      `;
+      return;
+    }
+
+    if (view === 'folder_lesson' || view === 'folder_sermon') {
+      const key = view === 'folder_lesson' ? 'lesson' : 'sermon';
+      const titleText = key === 'lesson' ? '📁 ትምህርት ክፍል ፎልደር' : '📁 ስብከት ክፍል ፎልደር';
+      const items = state.folders[key];
+      root.innerHTML = `
+        <div class="card">
+          <div class="section-head"><h2>${titleText}</h2><button class="btn-back" onclick="setView('home')">⬅ ዋና ገጽ</button></div>
+          <form onsubmit="addTextFolderEntry(event, '${key}')">
+            <label>ርዕስ *</label>
+            <input type="text" id="entryTitle" required>
+            <label>ዝርዝር ማስታወሻ</label>
+            <textarea id="entryBody" rows="3"></textarea>
+            <button type="submit" class="btn-primary">በዚህ ፎልደር መዝግብ</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>የተመዘገቡ (${items.length})</h3>
+          ${items.map(x => `
+            <div class="item-card">
+              <b>${x.title}</b> <span class="${x.status === 'approved' ? 'badge-approved' : 'badge-pending'}">${x.status === 'approved' ? 'ጸድቋል' : 'በመጠባበቅ ላይ'}</span>
+              <div style="margin-top:4px;white-space:pre-line;">${x.content || ''}</div>
+            </div>
+          `).join('') || '<p style="font-size:13px;color:#667;">መዝገብ የለም።</p>'}
+        </div>
+      `;
+      return;
+    }
+
+    if (view === 'folder_attendance') {
+      const stuOptions = state.members.length
+        ? state.members.map(m => `<option value="${m.fullName}">#${m.seqNo || ''} ${m.fullName} (${m.className})</option>`).join('')
+        : '<option value="አጠቃላይ ተማሪ">አጠቃላይ ተማሪ</option>';
+      root.innerHTML = `
+        <div class="card">
+          <div class="section-head"><h2>📁 አትንዳንስ ክፍል ፎልደር</h2><button class="btn-back" onclick="setView('home')">⬅ ዋና ገጽ</button></div>
+          <form onsubmit="addAttendanceEntry(event)">
+            <label>ተማሪ / አባል</label>
+            <select id="attStu">${stuOptions}</select>
+            <div class="row-2">
+              <div><label>ሁኔታ</label><select id="attSt"><option value="ተገኝቷል">ተገኝቷል</option><option value="ቀርቷል">ቀርቷል</option></select></div>
+              <div><label>ቀን</label><input type="date" id="attDt" value="${new Date().toISOString().split('T')[0]}" required></div>
+            </div>
+            <button type="submit" class="btn-primary">አትንዳንስ መዝግብ</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>የአትንዳንስ መዝገቦች (${state.folders.attendance.length})</h3>
+          ${state.folders.attendance.map(x => `<div class="item-card"><b>${x.studentName}</b> — ${x.status} (${x.date}) <span class="${x.statusApproval === 'approved' ? 'badge-approved' : 'badge-pending'}">${x.statusApproval === 'approved' ? 'ጸድቋል' : 'በመጠባበቅ ላይ'}</span></div>`).join('') || '<p style="font-size:13px;color:#667;">መረጃ የለም።</p>'}
+        </div>
+      `;
+      return;
+    }
+
+    if (view === 'folder_finance') {
+      root.innerHTML = `
+        <div class="card">
+          <div class="section-head"><h2>📁 ሒሳብ ክፍል ፎልደር</h2><button class="btn-back" onclick="setView('home')">⬅ ዋና ገጽ</button></div>
+          <form onsubmit="addFinanceEntry(event)">
+            <div class="row-2">
+              <div><label>ዓይነት</label><select id="finTp"><option value="ገቢ">ገቢ</option><option value="ወጪ">ወጪ</option></select></div>
+              <div><label>መጠን (ብር) *</label><input type="number" id="finAm" required min="1"></div>
+            </div>
+            <label>መግለጫ *</label>
+            <input type="text" id="finDs" required>
+            <button type="submit" class="btn-primary">ሒሳብ መዝግብ</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>የሒሳብ መዝገቦች (${state.folders.finance.length})</h3>
+          ${state.folders.finance.map(x => `<div class="item-card"><b>[${x.type}] ${x.desc}</b> — ${Number(x.amount).toLocaleString()} ብር (${x.date})</div>`).join('') || '<p style="font-size:13px;color:#667;">መረጃ የለም።</p>'}
+        </div>
+      `;
+      return;
+    }
+
+    if (view === 'folder_report') {
+      let inc = 0, exp = 0;
+      state.folders.finance.forEach(x => { const a = Number(x.amount) || 0; if (x.type === 'ገቢ') inc += a; else exp += a; });
+      root.innerHTML = `
+        <div class="card">
+          <div class="section-head"><h2>📁 ሪፖርት ክፍል ፎልደር</h2><button class="btn-back" onclick="setView('home')">⬅ ዋና ገጽ</button></div>
+          <div class="stat-grid">
+            <div class="stat-box"><div class="num">${state.members.length}</div><div class="lbl">አባላት</div></div>
+            <div class="stat-box"><div class="num">${state.folders.mezmur.length}</div><div class="lbl">መዝሙር ፎልደር</div></div>
+            <div class="stat-box"><div class="num">${state.folders.lesson.length}</div><div class="lbl">ትምህርት ፎልደር</div></div>
+            <div class="stat-box"><div class="num">${state.folders.sermon.length}</div><div class="lbl">ስብከት ፎልደር</div></div>
+            <div class="stat-box"><div class="num">${state.folders.attendance.length}</div><div class="lbl">አትንዳንስ ፎልደር</div></div>
+            <div class="stat-box"><div class="num">${(inc - exp).toLocaleString()} ብር</div><div class="lbl">ሒሳብ ቀሪ</div></div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (view === 'register_person') {
+      const nextSeq = (Number(state.lastMemberSeq) || 0) + 1;
+      root.innerHTML = `
+        <div class="card">
+          <div class="section-head"><h2>➕ መመዝገቢያ (ቀጣይ ተራ ቁጥር፡ #${nextSeq})</h2><button class="btn-back" onclick="setView('home')">⬅ ዋና ገጽ</button></div>
+          <form onsubmit="registerPerson(event)">
+            <label>ሙሉ ስም *</label>
+            <input type="text" id="pName" required>
+            <div class="row-2">
+              <div><label>ስልክ ቁጥር *</label><input type="tel" id="pPhone" required placeholder="09..."></div>
+              <div><label>ፓስወርድ *</label><input type="text" id="pPass" required value="123"></div>
+            </div>
+            <div class="row-2">
+              <div>
+                <label>ክፍል</label>
+                <select id="pClass">
+                  <option value="የህጻናት ክፍል">የህጻናት ክፍል</option>
+                  <option value="የመካከለኛ ክፍል">የመካከለኛ ክፍል</option>
+                </select>
+              </div>
+              <div>
+                <label>ሚና / ደረጃ</label>
+                <select id="pRole">
+                  <option value="member">አባል</option>
+                  <option value="admin">አድሚን</option>
+                  <option value="secretary">ጸሐፊ</option>
+                  <option value="attendance_lead">የአትንዳንስ ኃላፊ</option>
+                </select>
+              </div>
+            </div>
+            <label>የመታወቂያ ፎቶ (ለአባል)</label>
+            <div style="display:flex;gap:10px;align-items:center;margin-top:4px;">
+              <div class="photo-preview" id="memberPhotoBox">${tempMemberPhoto ? `<img src="${tempMemberPhoto}" alt="ፎቶ">` : '👤'}</div>
+              <input type="file" accept="image/*" onchange="onMemberPhotoChange(this)" style="flex:1;">
+            </div>
+            <button type="submit" class="btn-primary">በቅደም ተከተል መዝግብ (#${nextSeq})</button>
+          </form>
+        </div>
+      `;
+    }
+  }
+
+  window.sendMemberComment = async function(e) {
+    e.preventDefault();
+    state.comments.unshift({
+      id: Date.now(),
+      fromName: currentUser.name,
+      fromPhone: currentUser.phone,
+      text: document.getElementById('cText').value.trim(),
+      date: new Date().toISOString().split('T')[0]
+    });
+    await saveState(state);
+    toast('ኮሜንትዎ ለአስተዳዳሪው ተልኳል');
+    render();
+  };
+
+  window.registerPerson = async function(e) {
+    e.preventDefault();
+    const fullName = document.getElementById('pName').value.trim();
+    const phone = document.getElementById('pPhone').value.trim();
+    const password = document.getElementById('pPass').value.trim();
+    const className = document.getElementById('pClass').value;
+    const role = document.getElementById('pRole').value;
+    const isApprover = currentUser.role === 'approver';
+
+    if (role === 'member') {
+      state.lastMemberSeq = (Number(state.lastMemberSeq) || 0) + 1;
+      state.members.push({
+        id: Date.now(),
+        seqNo: state.lastMemberSeq,
+        fullName,
+        className,
+        phone,
+        photo: tempMemberPhoto || '',
+        status: isApprover ? 'approved' : 'pending'
+      });
+    }
+
+    const existing = state.users.find(u => u.phone === phone);
+    if (existing) {
+      existing.name = fullName;
+      existing.password = password;
+      existing.role = role;
+    } else {
+      state.users.push({ phone, password, name: fullName, role });
+    }
+
+    if (role === 'admin' || role === 'secretary') {
+      state.staffLog.unshift({
+        id: Date.now(),
+        action: 'ተመዝግቧል',
+        targetName: fullName,
+        targetRole: role,
+        byRole: currentUser.role,
+        date: new Date().toISOString().split('T')[0]
+      });
+    }
+
+    tempMemberPhoto = '';
+    await saveState(state);
+    toast(role === 'member' ? `አባሉ በተራ ቁጥር #${state.lastMemberSeq} ተመዝግቧል` : 'በትክክል ተመዝግቧል');
+    render();
+  };
+
+  window.removeMember = async function(id) {
+    if (!['admin', 'secretary', 'approver'].includes(currentUser.role)) return;
+    state.members = state.members.filter(m => m.id !== id);
+    await saveState(state);
+    toast('አባሉ ተወግዷል');
+    render();
+  };
+
+  window.addMezmurEntry = async function(e) {
+    e.preventDefault();
+    const isApprover = currentUser.role === 'approver';
+    state.folders.mezmur.unshift({
+      id: Date.now(),
+      title: document.getElementById('mTitleInput').value.trim(),
+      lyrics: document.getElementById('mLyricsInput').value.trim(),
+      belowPhoto: tempMezmurBelowPhoto || '',
+      byName: currentUser.name,
+      status: isApprover ? 'approved' : 'pending'
+    });
+    tempMezmurBelowPhoto = '';
+    await saveState(state);
+    toast(isApprover ? 'መዝሙሩ ተቀምጧል' : 'ለአስተዳዳሪ ማጽደቂያ ተልኳል');
+    render();
+  };
+
+  window.addTextFolderEntry = async function(e, key) {
+    e.preventDefault();
+    const isApprover = currentUser.role === 'approver';
+    state.folders[key].unshift({
+      id: Date.now(),
+      title: document.getElementById('entryTitle').value.trim(),
+      content: document.getElementById('entryBody').value.trim(),
+      byName: currentUser.name,
+      status: isApprover ? 'approved' : 'pending'
+    });
+    await saveState(state);
+    toast(isApprover ? 'ጸድቆ በፎልደሩ ተቀምጧል' : 'ለአስተዳዳሪ ማጽደቂያ ተልኳል');
+    render();
+  };
+
+  window.addAttendanceEntry = async function(e) {
+    e.preventDefault();
+    const isApprover = currentUser.role === 'approver';
+    state.folders.attendance.unshift({
+      id: Date.now(),
+      studentName: document.getElementById('attStu').value,
+      status: document.getElementById('attSt').value,
+      date: document.getElementById('attDt').value,
+      byName: currentUser.name,
+      statusApproval: isApprover ? 'approved' : 'pending'
+    });
+    await saveState(state);
+    toast('አትንዳንሱ በፎልደሩ ተመዝግቧል');
+    render();
+  };
+
+  window.addFinanceEntry = async function(e) {
+    e.preventDefault();
+    state.folders.finance.unshift({
+      id: Date.now(),
+      type: document.getElementById('finTp').value,
+      amount: document.getElementById('finAm').value,
+      desc: document.getElementById('finDs').value.trim(),
+      date: new Date().toISOString().split('T')[0]
+    });
+    await saveState(state);
+    toast('ሒሳብ ተመዝግቧል');
+    render();
+  };
+
+  window.approveMember = async function(id) {
+    if (currentUser.role !== 'approver') return;
+    const m = state.members.find(x => x.id === id);
+    if (m) m.status = 'approved';
+    await saveState(state);
+    toast('አባሉ ጸድቋል');
+    render();
+  };
+
+  window.approveFolderItem = async function(key, id, prop) {
+    if (currentUser.role !== 'approver') return;
+    const item = state.folders[key].find(x => x.id === id);
+    if (item) item[prop] = 'approved';
+    await saveState(state);
+    toast('ጸድቋል');
+    render();
+  };
+
+  render();
+</script>
+</body>
+</html>
